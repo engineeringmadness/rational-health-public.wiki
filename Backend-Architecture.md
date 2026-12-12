@@ -48,5 +48,5 @@ without making every reply feel like an essay.
 
 - [Frontend Architecture](Frontend-Architecture)
 - [Agentic AI Architecture](Agentic-AI-Architecture)
-- [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
+- [Report Scanning Functionality](Report-Scanning-Functionality)
 - [Data Retention and Privacy](Data-Retention-and-Privacy)

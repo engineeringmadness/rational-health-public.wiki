@@ -79,5 +79,5 @@ may retain tool inputs and results.
 ## See also
 
 - [About the Project](About-the-Project) — the privacy promise in product terms
-- [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive) — why the scan photo itself is not persisted
+- [Report Scanning Functionality](Report-Scanning-Functionality) — why the scan photo itself is not persisted
 - [Backend Architecture](Backend-Architecture) — the server-side categories

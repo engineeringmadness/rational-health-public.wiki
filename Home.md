@@ -16,7 +16,7 @@ data is stored.
   [Backend Architecture](Backend-Architecture) give the high-level picture.
 - **How the AI Advisor works:** the [Agentic AI Architecture](Agentic-AI-Architecture) page
   explains its lesson, calculator, and web-search tools with diagrams.
-- **Scanning a health report:** the [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
+- **Scanning a health report:** the [Report Scanning Functionality](Report-Scanning-Functionality)
   walks through the BCA and cholesterol scans step by step.
 - **Where your data lives:** [Data Retention and Privacy](Data-Retention-and-Privacy) explains
   the split between your device and our servers.
@@ -27,7 +27,7 @@ data is stored.
 2. [Frontend Architecture](Frontend-Architecture)
 3. [Backend Architecture](Backend-Architecture)
 4. [Agentic AI Architecture](Agentic-AI-Architecture)
-5. [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
+5. [Report Scanning Functionality](Report-Scanning-Functionality)
 6. [Data Retention and Privacy](Data-Retention-and-Privacy)
 
 ## Two reading paths

@@ -1,4 +1,4 @@
-# Scanning Flows Deep Dive
+# Report Scanning Functionality
 
 Rational Health can read two kinds of health reports from a photo:
 

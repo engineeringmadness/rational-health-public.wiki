@@ -113,4 +113,4 @@ flowchart TD
 
 - [Backend Architecture](Backend-Architecture) — where these tools run
 - [Frontend Architecture](Frontend-Architecture) — the calculator pages behind the tools
-- [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive) — the Advisor's non-chat sibling
+- [Report Scanning Functionality](Report-Scanning-Functionality) — the Advisor's non-chat sibling
