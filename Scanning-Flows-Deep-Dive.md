@@ -91,6 +91,6 @@ snapshot.) Each system is only asked to do what it is good at.
 
 ## See also
 
-- [Tools Deep Dive](Tools-Deep-Dive) — how the Advisor's tools work
+- [Agentic AI Architecture](Agentic-AI-Architecture) — how the Advisor's tools work
 - [Backend Architecture](Backend-Architecture) — where the scan endpoints live
 - [Data Retention and Privacy](Data-Retention-and-Privacy) — what happens to a scan afterwards

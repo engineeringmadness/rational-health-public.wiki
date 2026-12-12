@@ -64,4 +64,4 @@ are; go as far as you like.
 
 - [Frontend Architecture](Frontend-Architecture)
 - [Backend Architecture](Backend-Architecture)
-- [AI Agent Architecture](Tools-Deep-Dive)
+- [Agentic AI Architecture](Agentic-AI-Architecture)

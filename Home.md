@@ -14,8 +14,8 @@ data is stored.
 - **New to Rational Health?** Read [About the Project](About-the-Project) for the idea behind it.
 - **How the app is built:** [Frontend Architecture](Frontend-Architecture) and
   [Backend Architecture](Backend-Architecture) give the high-level picture.
-- **How the AI Advisor works:** the [Tools Deep Dive](Tools-Deep-Dive) explains its lesson,
-  calculator, and web-search tools with diagrams.
+- **How the AI Advisor works:** the [Agentic AI Architecture](Agentic-AI-Architecture) page
+  explains its lesson, calculator, and web-search tools with diagrams.
 - **Scanning a health report:** the [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
   walks through the BCA and cholesterol scans step by step.
 - **Where your data lives:** [Data Retention and Privacy](Data-Retention-and-Privacy) explains
@@ -26,7 +26,7 @@ data is stored.
 1. [About the Project](About-the-Project)
 2. [Frontend Architecture](Frontend-Architecture)
 3. [Backend Architecture](Backend-Architecture)
-4. [Tools Deep Dive](Tools-Deep-Dive)
+4. [Agentic AI Architecture](Agentic-AI-Architecture)
 5. [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
 6. [Data Retention and Privacy](Data-Retention-and-Privacy)
 
@@ -36,7 +36,7 @@ data is stored.
 deep dive. You will come away understanding what the app does with your reports and chats, and
 what stays on your device versus what is sent to our servers to answer you.
 
-**Technical reader** — Frontend Architecture → Backend Architecture → Tools Deep Dive → Scanning
+**Technical reader** — Frontend Architecture → Backend Architecture → Agentic AI Architecture → Scanning
 Flows Deep Dive. The deep dives include flow diagrams for how the Advisor uses its tools and how
 a photo of a report becomes structured numbers.
 

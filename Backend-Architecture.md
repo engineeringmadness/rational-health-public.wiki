@@ -47,6 +47,6 @@ without making every reply feel like an essay.
 ## See also
 
 - [Frontend Architecture](Frontend-Architecture)
-- [Tools Deep Dive](Tools-Deep-Dive)
+- [Agentic AI Architecture](Agentic-AI-Architecture)
 - [Scanning Flows Deep Dive](Scanning-Flows-Deep-Dive)
 - [Data Retention and Privacy](Data-Retention-and-Privacy)

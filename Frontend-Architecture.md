@@ -11,7 +11,7 @@ React**, in a framework-free core, and the user interface is a thin layer on top
 Calculator formulas, scan parsing, chat-thread storage and auth state sit in plain TypeScript
 modules with small state stores, so they can be unit-tested without rendering a page — and so
 the exact same calculation code can run on the server inside the Advisor (see the
-[Tools Deep Dive](Tools-Deep-Dive)).
+[Agentic AI Architecture](Agentic-AI-Architecture)).
 
 ```mermaid
 flowchart TD
@@ -41,7 +41,7 @@ to signed-in members. Two details matter for the rest of the system:
   catalogued into a small index for the server (its address, title and a one-line summary).
   That index becomes the Advisor's table of contents, and the Advisor retrieves the relevant
   lesson text when needed rather than receiving the entire course up front. The mechanics
-  are covered in the [Tools Deep Dive](Tools-Deep-Dive).
+  are covered in the [Agentic AI Architecture](Agentic-AI-Architecture).
 
 Your reading progress is kept on your device (see
 [Data Retention and Privacy](Data-Retention-and-Privacy)).
@@ -95,5 +95,5 @@ profile as signed in, and sign out when you finish.
 
 - [About the Project](About-the-Project)
 - [Backend Architecture](Backend-Architecture)
-- [Tools Deep Dive](Tools-Deep-Dive)
+- [Agentic AI Architecture](Agentic-AI-Architecture)
 - [Data Retention and Privacy](Data-Retention-and-Privacy)

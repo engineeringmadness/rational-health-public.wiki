@@ -1,4 +1,4 @@
-# Tools Deep Dive
+# Agentic AI Architecture
 
 The Rational Advisor is more than a chat window wired to a language model. It has three kinds
 of *tools* — capabilities the model can invoke mid-conversation — and each one exists to stop
