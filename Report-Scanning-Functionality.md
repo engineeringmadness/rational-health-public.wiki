@@ -33,9 +33,12 @@ flowchart TD
 
 Step by step:
 
-1. **Capture.** You photograph or upload the printed report. The image is checked before it
-   travels (right kind of upload, sane size) — a bad upload is rejected in the browser without
-   touching the network, and the server checks it again before reading it.
+1. **Capture.** You photograph or upload the printed report. In-browser image compression is
+   supported, so an image larger than 2 MB does not throw an error: the application
+   recursively compresses it in the browser until it is below the 2 MB threshold, and only
+   then sends it to the backend. The image is checked before it travels (right kind of
+   upload, sane size) — a bad upload is rejected in the browser without touching the
+   network, and the server checks it again before reading it.
 2. **Gate.** The scan endpoint verifies your session token and checks your plan entitlement in
    the database, exactly like the Advisor endpoint. Not signed in, or not Premium, and nothing
    is read at all.
@@ -61,7 +64,28 @@ Step by step:
 
 ## System 1 vs System 2: two kinds of thinking
 
-System 1 refers to fast, single-pass models or decision/classification endpoints that output an immediate answer or probability, whereas System 2 refers to slower, deliberate reasoning models or multi-step agentic architectures that think through problems step by step.
+<Rational Health's AI features split, deliberately, into two thinking styles — a framing
+borrowed from Kahneman's *Thinking, Fast and Slow*:
+
+- **System 1 — fast perception (scanning).** Clairic does one quick pass over the page and
+  returns structured numbers. It does not reason, explain, or chat. It is the right tool for
+  "read these digits", and keeping it narrow keeps it fast, cheap, and testable: the same
+  photo always goes through the same checks.
+- **System 2 — deliberate reasoning (the Advisor).** The Advisor (powered by a switchable
+  model behind the AI SDK's generic OpenAI provider) thinks in
+  *steps*: it can read a lesson, run a calculator, search the web, then reason over what came
+  back before answering. Slower, more expensive per message, and far better at "what does
+  this mean for me?".
+
+```mermaid
+flowchart LR
+    Photo["Photo of a<br/>health report"] --> S1["System 1<br/>Clairic extraction<br/>(fast, one pass)"]
+    S1 --> Metrics["Structured metrics<br/>checked and normalised"]
+    Metrics --> Saved["Saved on your device<br/>as scan history"]
+    Saved -.->|"available as context"| S2["System 2<br/>Rational Advisor<br/>(reasoning, tool-using)"]
+    Question["Your question"] --> S2
+    S2 --> Answer["Explained answer:<br/>lessons + calculators +<br/>your saved numbers"]
+```
 
 The two systems compose: scanning (System 1) turns paper into trustworthy numbers once, and
 your latest saved numbers then become context the Advisor (System 2) can reason about — so

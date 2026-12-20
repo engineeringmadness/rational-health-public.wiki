@@ -8,9 +8,9 @@ by responsibility.
 ```mermaid
 flowchart LR
     Browser["Browser app"] -->|"chat messages +<br/>session token"| AdvisorFn["Advisor endpoint<br/>(streaming)"]
-    Browser -->|"report photo +<br/>session token"| ScanFn["Scan endpoints"]
+    Browser -->|"report photo (compressed in-browser<br/>to below 2 MB) +<br/>session token"| ScanFn["Scan endpoints"]
     AdvisorFn --> SDK["Vercel AI SDK"]
-    SDK --> LLM["DeepSeek<br/>(language model)"]
+    SDK --> LLM["Generic OpenAI provider<br/>(switchable models)"]
     AdvisorFn --> Tools["Tools:<br/>lessons · calculators · web"]
     AdvisorFn --> PlanCheck["Plan checks<br/>(Supabase)"]
     ScanFn --> PlanCheck
@@ -29,7 +29,7 @@ Note the asymmetry in the diagram: **plan checks apply to both the Advisor and t
 (scans require Premium), but **usage recording is Advisor-only**, handled separately from
 the reply itself.
 
-## Vercel AI SDK and DeepSeek
+## Vercel AI SDK and the generic OpenAI provider
 
 The Advisor is built on the [Vercel AI SDK](https://ai-sdk.dev/), which gives the server one
 consistent loop: send the conversation to a language model, stream its reply word by word,
@@ -37,12 +37,14 @@ and — when the model decides it needs a fact — pause, run the requested tool
 back, and continue. That pause-and-continue loop is what makes tool use (lessons, calculators,
 web search) possible.
 
-Behind that loop sits a **[DeepSeek](https://www.deepseek.com/)** model, reached through a thin
-provider seam: the Advisor code talks to "the model", never to a vendor directly, so swapping
-providers stays a small, contained change rather than a rewrite. DeepSeek's reasoning
-(thinking) mode is switched on, at a modest effort level — the Advisor is allowed to think a
-little before it answers, which noticeably improves tool choices and arithmetic discipline,
-without making every reply feel like an essay.
+Behind that loop sits a language model reached through the AI SDK's **generic OpenAI
+provider** — we do not use a DeepSeek-specific provider. Because this provider is generic and
+OpenAI-compatible, the backend can switch between a variety of models (for example
+DeepSeek Flash, Muse Ember, or GPT Luna) by changing the configured model rather than the
+provider code, so swapping models stays a small, contained change rather than a rewrite.
+Reasoning (thinking) mode is switched on, at a modest effort level — the Advisor is allowed
+to think a little before it answers, which noticeably improves tool choices and arithmetic
+discipline, without making every reply feel like an essay.
 
 ## See also
 
